@@ -159,6 +159,6 @@ tipoServicio2: Joi.alternatives()
     module.exports = {
         servicioSchema,
         servicioUpdateSchema: servicioSchema.fork(['nombreServicio', 'descripcion', 'precio',
-             'tiempo', 'tipoServicio', 'imagenUrl','estado'],
+             'tiempo', 'tipoServicio', 'tipoServicio2', 'imagenUrl','estado'],
               (field) => field.optional()),     
     }
