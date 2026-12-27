@@ -13,7 +13,7 @@ const detserviciosGet = async (req, res = response) => {
             detalleservicios
         });
     } catch (error) {
-        console.log(error);
+        console.error(error)
         res.status(500).json({
             msg: 'Error al obtener los servicios'
         });
@@ -50,7 +50,7 @@ const detserviciosPost = async (req, res = response) => {
             detalleservicio
         });
     } catch (error) {
-        console.log(error);
+        console.error(error)
         res.status(500).json({
             msg: 'Error al crear el detalle de servicio'
         });

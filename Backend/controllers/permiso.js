@@ -9,7 +9,7 @@ const permisosGet = async (req, res = response) => {
     const permisos = await Permiso.find()
     res.json({ permisos })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({ msg: "Error al obtener los permisos" })
   }
 }

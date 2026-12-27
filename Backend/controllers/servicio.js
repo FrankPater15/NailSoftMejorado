@@ -139,7 +139,7 @@ const serviciosPost = async (req, res = response) => {
     });
 
   } catch (error) {
-    console.log(error);
+    console.error(error)
     res.status(500).json({
       msg: "Error al crear el servicio",
     });
@@ -262,7 +262,7 @@ const serviciosPut = async (req, res = response) => {
       servicio,
     });
   } catch (error) {
-    console.log(error);
+    console.error(error)
     res.status(500).json({
       msg: "Error al actualizar el servicio",
     });
@@ -321,7 +321,7 @@ const serviciosDelete = async (req, res = response) => {
       msg: "Servicio eliminado correctamente",
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al eliminar el servicio",
     })
@@ -420,7 +420,7 @@ const serviciosToggleEstado = async (req, res = response) => {
       servicio,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al cambiar el estado del servicio",
     })

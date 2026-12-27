@@ -12,7 +12,7 @@ const tiposerviciosGet = async (req, res = response) => {
       tiposervicios,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al obtener los tipos de descuentos",
     })
@@ -181,7 +181,7 @@ const tiposerviciosDelete = async (req, res = response) => {
       msg: "Tipo de servicio eliminado correctamente",
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al eliminar el tipo de servicio",
     })
@@ -211,7 +211,7 @@ const tiposerviciosToggleEstado = async (req, res = response) => {
       tiposervicio,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al cambiar el estado del tipo de servicio",
     })

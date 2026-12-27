@@ -14,7 +14,7 @@ const rolesGet = async (req, res = response) => {
 
     res.json({ roles })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al obtener los roles",
     })

@@ -101,7 +101,7 @@ const productosGet = async (req, res = response) => {
       productos,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al obtener los productos",
     })
@@ -137,7 +137,7 @@ const productosCatalogo = async (req, res = response) => {
       })),
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({ msg: "Error al obtener el catálogo de productos" })
   }
 }
@@ -225,7 +225,7 @@ const productosPost = async (req, res = response) => {
       producto,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al crear el producto",
     })
@@ -313,7 +313,7 @@ const productosPut = async (req, res = response) => {
       producto,
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al actualizar el producto",
     })
@@ -337,7 +337,7 @@ const productosDelete = async (req, res = response) => {
       msg: "Producto eliminado correctamente",
     })
   } catch (error) {
-    console.log(error)
+    console.error(error)
     res.status(500).json({
       msg: "Error al eliminar el producto",
     })

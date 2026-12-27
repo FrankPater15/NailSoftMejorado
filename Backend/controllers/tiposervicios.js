@@ -17,7 +17,7 @@ res.json({
 })
 }
     catch (error) {
-        console.log(error)
+        console.error(error)
         res.status(500).json({
             msg: "Error al obtener los tipos de servicios",
         })
@@ -48,7 +48,7 @@ const tiposerviciostsPost = async (req, res = response) => {
         })
     }
     catch (error){
-        console.log(error)
+        console.error(error)
         res.status(500).json({
             msg: "Error al crear el tipo de servicio",
         })
@@ -118,7 +118,7 @@ const tiposerviciostsPut = async (req, res = response) => {
         })
     }
     catch (error) {
-        console.log(error);
+        console.error(error)
         res.status(500).json({
             msg: "Error al actualizar el tipo de servicio",
         });
@@ -175,7 +175,7 @@ const tiposerviciostsDelete = async (req, res = response) => {
             msg: "Tipo de servicio eliminado correctamente",
         })
     } catch (error) {
-        console.log(error)
+        console.error(error)
         res.status(500).json({
             msg: "Error al eliminar el tipo de servicio",
         })
@@ -200,7 +200,7 @@ const tiposerviciostsToggleEstado = async (req, res = response) => {
             msg: `Tipo de servicio ${tiposerviciots.activo ? "activado" : "desactivado"} correctamente`,
       tiposerviciots,})
         } catch (error) {
-            console.log(error)
+            console.error(error)
             res.status(500).json({
                 msg: "Error al cambiar el estado del tipo de servicio",
             })
