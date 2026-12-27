@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const path = require('path');
 const compression = require("compression");
 const expressStaticGzip = require('express-static-gzip');
+const { protegerIds } = require('../middlewares/validarId');
 
 // Orígenes del frontend autorizados a llamar la API desde el navegador.
 // En producción se definen con CORS_ORIGINS (separados por comas), por ejemplo
@@ -125,26 +126,26 @@ class Server {
             res.json({ ok: true });
         });
 
-        this.app.use(this.usuariosPath, require('../routes/usuarios'));
-        this.app.use(this.rolesPath, require('../routes/roles'));
-        this.app.use(this.permisosPath, require('../routes/permisos'));
-        this.app.use(this.tiposerviciosPath, require('../routes/tiposervs'));
-        this.app.use(this.tiposerviciossPath, require('../routes/tiposervicioss'));
-        this.app.use(this.serviciosPath, require('../routes/servicios'));
-        this.app.use(this.detalleserviciosPath, require('../routes/detalleservicios'));
-        this.app.use(this.ventaserviciosPath, require('../routes/ventaservicios'));
-        this.app.use(this.insumosPath, require('../routes/insumos'));
-        this.app.use(this.empleadosPath, require('../routes/empleados'));
-        this.app.use(this.clientesPath, require('../routes/clientes'));
-        this.app.use(this.citasPath, require('../routes/citas'));
-        this.app.use(this.proveedoresPath, require('../routes/proveedor'));
-        this.app.use(this.categoriaproductosPath, require('../routes/categoriaProductos'));
-        this.app.use(this.productosPath, require('../routes/productos'));
-        this.app.use(this.ventaproductosPath, require('../routes/ventaproductos'));
-        this.app.use(this.comprasPath, require('../routes/compra'));
-        this.app.use(this.authPath, require('../routes/auth'));
-        this.app.use(this.bajasProductos, require('../routes/bajaproducto'));
-        this.app.use(this.ventasPath, require("../routes/venta"));
+        this.app.use(this.usuariosPath, protegerIds(require('../routes/usuarios')));
+        this.app.use(this.rolesPath, protegerIds(require('../routes/roles')));
+        this.app.use(this.permisosPath, protegerIds(require('../routes/permisos')));
+        this.app.use(this.tiposerviciosPath, protegerIds(require('../routes/tiposervs')));
+        this.app.use(this.tiposerviciossPath, protegerIds(require('../routes/tiposervicioss')));
+        this.app.use(this.serviciosPath, protegerIds(require('../routes/servicios')));
+        this.app.use(this.detalleserviciosPath, protegerIds(require('../routes/detalleservicios')));
+        this.app.use(this.ventaserviciosPath, protegerIds(require('../routes/ventaservicios')));
+        this.app.use(this.insumosPath, protegerIds(require('../routes/insumos')));
+        this.app.use(this.empleadosPath, protegerIds(require('../routes/empleados')));
+        this.app.use(this.clientesPath, protegerIds(require('../routes/clientes')));
+        this.app.use(this.citasPath, protegerIds(require('../routes/citas')));
+        this.app.use(this.proveedoresPath, protegerIds(require('../routes/proveedor')));
+        this.app.use(this.categoriaproductosPath, protegerIds(require('../routes/categoriaProductos')));
+        this.app.use(this.productosPath, protegerIds(require('../routes/productos')));
+        this.app.use(this.ventaproductosPath, protegerIds(require('../routes/ventaproductos')));
+        this.app.use(this.comprasPath, protegerIds(require('../routes/compra')));
+        this.app.use(this.authPath, protegerIds(require('../routes/auth')));
+        this.app.use(this.bajasProductos, protegerIds(require('../routes/bajaproducto')));
+        this.app.use(this.ventasPath, protegerIds(require('../routes/venta')));
     }
 
     async connectDb() {
