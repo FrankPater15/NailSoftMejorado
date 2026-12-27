@@ -257,7 +257,6 @@ const eliminarCita = async (req, res) => {
 // Verificar disponibilidad del empleado
 const verificarDisponibilidad = async (req, res) => {
     try {
-        console.log('Datos recibidos:', req.body); // Log para depuración
         
         const { nombreempleado, fecha, servicios } = req.body;
         
@@ -296,7 +295,6 @@ const verificarDisponibilidad = async (req, res) => {
         }
         
         const duracionTotal = serviciosInfo.reduce((total, servicio) => total + servicio.tiempo, 0);
-        console.log('Duración total calculada:', duracionTotal); // Log para depuración
         
         // Obtener las citas del empleado para esa fecha
         const fechaInicio = new Date(fecha);
@@ -311,7 +309,6 @@ const verificarDisponibilidad = async (req, res) => {
             estadocita: { $in: ['Confirmada', 'En Progreso'] }
         });
         
-        console.log('Citas encontradas:', citasEmpleado.length); // Log para depuración
         
         // Generar horarios disponibles (de 9:00 a 19:00 cada 30 minutos)
         const horariosDisponibles = [];
@@ -373,7 +370,6 @@ const verificarDisponibilidad = async (req, res) => {
             }
         }
         
-        console.log('Horarios disponibles encontrados:', horariosDisponibles.length); // Log para depuración
         
         res.json({ 
             horariosDisponibles,

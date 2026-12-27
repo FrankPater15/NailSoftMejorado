@@ -37,7 +37,6 @@ const tiposerviciostsPost = async (req, res = response) => {
             })
         }
         const { nombreTipoServicio, activo } = value // Extraer datos del cuerpo de la solicitud
-        console.log("🔎 Datos recibidos:", { nombreTipoServicio, activo });
 
         const tiposerviciots = new TiposervicioTs({ nombreTipoServicio, activo })
         // Guardar el nuevo tipo de servicio en la base de datos
@@ -58,7 +57,6 @@ const tiposerviciostsPost = async (req, res = response) => {
     
     
     // const { nombreTipoServicio, activo } = req.body // Extraer datos del cuerpo de la solicitud
-    // console.log("🔎 Datos recibidos:", { nombreTipoServicio, activo });
     // // Validar los datos recibidos
     // if (!nombreTipoServicio || activo === undefined) {
     //     return res.status(400).json({
@@ -97,7 +95,6 @@ const tiposerviciostsPut = async (req, res = response) => {
             })
         }
         const { nombreTipoServicio, activo } = value // Extraer datos del cuerpo de la solicitud
-        console.log("🔎 Datos recibidos:", { nombreTipoServicio, activo });
 
         const tiposerviciots = await TiposervicioTs.findByIdAndUpdate(id, { nombreTipoServicio, activo }, { new: true })
 

@@ -459,7 +459,6 @@ const resetPassword = async (req, res) => {
 
     // Verificar y corregir el rol si es necesario
     if (!user.rol || typeof user.rol === "string") {
-      console.log(`Corrigiendo rol para usuario ${user.email}`)
 
       // Buscar el rol por defecto
       const defaultRol = await Rol.findOne({ nombreRol: "Cliente", estadoRol: true })

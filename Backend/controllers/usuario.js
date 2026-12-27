@@ -123,7 +123,6 @@ const usuariosPost = async (req, res = response) => {
 
     // Guardar el usuario
     await nuevoUsuario.save()
-    console.log("Usuario creado directamente:", nuevoUsuario.email)
 
     // Asociar con Cliente o Empleado según el rol
     if (rolAsignado.nombreRol === "Cliente") {
@@ -137,7 +136,6 @@ const usuariosPost = async (req, res = response) => {
           estadocliente: estado !== undefined ? estado : true,
           usuario: nuevoUsuario._id,
         }).save()
-        console.log(`Cliente creado para el usuario: ${email}`)
       }
       await Empleado.deleteMany({ usuario: nuevoUsuario._id }) // Evita duplicidad
     }
@@ -156,7 +154,6 @@ const usuariosPost = async (req, res = response) => {
           salario: req.body.salario || 0,
           usuario: nuevoUsuario._id,
         }).save()
-        console.log(`Empleado creado para el usuario: ${email}`)
       }
       await Cliente.deleteMany({ usuario: nuevoUsuario._id })
     }
