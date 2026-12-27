@@ -22,7 +22,6 @@ const TablaBajaInsumo = () => {
     setCargando(true)
     setError(null)
     try {
-      console.log("Obteniendo bajas de productos...")
       const token = localStorage.getItem("token")
 
       if (!token) {
@@ -42,8 +41,6 @@ const TablaBajaInsumo = () => {
       // Extraer el array 'bajas' de la respuesta
       const bajasData = response.data && response.data.bajas ? response.data.bajas : []
       
-      console.log("Datos recibidos:", response.data)
-      console.log("Array de bajas extraído:", bajasData)
 
       setBajas(bajasData)
     } catch (error) {

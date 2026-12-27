@@ -384,7 +384,6 @@ useEffect(() => {
     !lastFetchTime || now.getTime() - lastFetchTime.getTime() > 5 * 60 * 1000;
 
   if (!cacheExpired && citas.length > 0 && ventas.length > 0) {
-    console.log("Usando datos en caché. Última actualización:", lastFetchTime);
     setIsLoading(false);
     return;
   }
@@ -395,7 +394,6 @@ useEffect(() => {
     const userId = user._id;
     const userName = user.nombre;
     const userEmail = user.correo;
-console.log("Usuario recibido en fetchData:", user);
 
     if (!userId) {
       Swal.fire("Error", "No se pudo identificar al usuario", "error");

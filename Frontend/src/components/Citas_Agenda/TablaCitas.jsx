@@ -157,7 +157,6 @@ const TablaCitas = () => {
       tieneDescuentos: descuentoTotal > 0.01, // Considerar descuentos mayores a 1 centavo
     }
 
-    console.log("💰 Resultado final del cálculo:", resultado)
     return resultado
   }
 
@@ -413,8 +412,6 @@ const TablaCitas = () => {
       const headers = { Authorization: `Bearer ${token}` }
       const respuesta = await axios.get(`${API_URL}/citas`, { headers })
 
-      console.log("📅 Respuesta completa de la API:", respuesta.data)
-      console.log("📅 Primeras 3 citas para análisis:", respuesta.data.citas?.slice(0, 3))
 
       let citasFiltradas = respuesta.data.citas
 

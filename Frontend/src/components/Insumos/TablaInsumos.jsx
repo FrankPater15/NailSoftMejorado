@@ -103,8 +103,6 @@ const TablaInsumos = () => {
   // FUNCIÓN CORREGIDA para manejar la baja de insumos
   const manejarBajaInsumo = async (datos) => {
     try {
-      console.log("🔄 Iniciando proceso de baja...")
-      console.log("📋 Datos recibidos:", datos)
 
       const token = localStorage.getItem("token")
       if (!token) {
@@ -132,10 +130,9 @@ const TablaInsumos = () => {
         usuario: localStorage.getItem("userId") || "sistema",
       }
 
-      console.log("🚀 Enviando datos:", datosParaEnviar)
 
       try {
-        const response = await axios.post(`${API_URL}/baja-productos`, datosParaEnviar, {
+        await axios.post(`${API_URL}/baja-productos`, datosParaEnviar, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
@@ -143,12 +140,10 @@ const TablaInsumos = () => {
           timeout: 10000,
         })
 
-        console.log("✅ Respuesta de baja exitosa:", response.data)
       } catch (bajaError) {
         console.error("❌ Error específico en baja:", bajaError)
 
         if (bajaError.response && bajaError.response.status === 400) {
-          console.log("🔄 Intentando con estructura alternativa...")
 
           const datosAlternativos = {
             insumoId: datos.productoId || datos.insumoId,
@@ -158,7 +153,6 @@ const TablaInsumos = () => {
             motivo: datos.observaciones,
           }
 
-          console.log("🚀 Enviando datos alternativos:", datosAlternativos)
 
           await axios.post(`${API_URL}/baja-productos`, datosAlternativos, {
             headers: {
@@ -171,7 +165,6 @@ const TablaInsumos = () => {
         }
       }
 
-      console.log("🔄 Actualizando stock del insumo...")
       const insumoActualizado = {
         ...insumoSeleccionado,
         stock: insumoSeleccionado.stock - datos.cantidad,
@@ -183,7 +176,6 @@ const TablaInsumos = () => {
         },
       })
 
-      console.log("✅ Stock actualizado correctamente")
 
       obtenerInsumos()
       cerrarModalBaja()

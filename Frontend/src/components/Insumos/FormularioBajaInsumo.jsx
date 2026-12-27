@@ -140,8 +140,6 @@ const FormularioBajaInsumo = ({ insumo, onClose, onSubmit }) => {
       observaciones: formData.observaciones.trim(),
     }
 
-    console.log("🚀 Datos a enviar:", datosBaja)
-    console.log("📦 Insumo completo:", insumo)
 
     // Enviar datos al componente padre
     onSubmit(datosBaja)
