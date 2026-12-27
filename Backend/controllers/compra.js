@@ -9,11 +9,11 @@ exports.crearCompra = async (req, res) => {
     const { proveedor, recibo, fechaCompra, estado, insumos } = req.body
 
     // Validaciones de campos requeridos
-    if (!proveedor || proveedor.trim() === "") {
+    if (typeof proveedor !== "string" || proveedor.trim() === "") {
       return res.status(400).json({ mensaje: "Debe seleccionar un proveedor." })
     }
 
-    if (!recibo || recibo.trim() === "") {
+    if (typeof recibo !== "string" || recibo.trim() === "") {
       return res.status(400).json({ mensaje: "Debe ingresar el número de recibo." })
     }
 
@@ -44,6 +44,10 @@ exports.crearCompra = async (req, res) => {
         return res.status(400).json({ mensaje: "Falta seleccionar un insumo." })
       }
 
+      if (!mongoose.Types.ObjectId.isValid(insumo)) {
+        return res.status(400).json({ mensaje: "El identificador del insumo no es válido." })
+      }
+
       // Validación de cantidad mejorada
       if (cantidad === undefined || cantidad === null) {
         return res.status(400).json({ mensaje: "La cantidad es requerida." })
@@ -71,6 +75,10 @@ exports.crearCompra = async (req, res) => {
           return res.status(400).json({ mensaje: "El precio no puede ser negativo." })
         }
       }
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(proveedor)) {
+      return res.status(400).json({ mensaje: "El identificador del proveedor no es válido." })
     }
 
     // Verificar si el proveedor existe
@@ -130,11 +138,11 @@ exports.actualizarCompra = async (req, res) => {
     const { proveedor, recibo, fechaCompra, estado, insumos } = req.body
 
     // Validaciones similares a crearCompra
-    if (proveedor && proveedor.trim() === "") {
+    if (proveedor !== undefined && (typeof proveedor !== "string" || proveedor.trim() === "")) {
       return res.status(400).json({ mensaje: "El proveedor no puede estar vacío." })
     }
 
-    if (recibo && recibo.trim() === "") {
+    if (recibo !== undefined && (typeof recibo !== "string" || recibo.trim() === "")) {
       return res.status(400).json({ mensaje: "El recibo no puede estar vacío." })
     }
 
