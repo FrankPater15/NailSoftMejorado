@@ -2,7 +2,7 @@ const CatProducto = require("../modules/categoriaproducto")
 
 // Función de validación para el nombre de categoría
 const validarNombreCategoria = (nombre) => {
-  if (!nombre || nombre.trim() === '') {
+  if (typeof nombre !== 'string' || nombre.trim() === '') {
     return { valido: false, mensaje: "El nombre de categoría no puede estar vacío" }
   }
   
@@ -30,6 +30,10 @@ const validarDescripcion = (descripcion) => {
     return { valido: true }
   }
   
+  if (typeof descripcion !== 'string') {
+    return { valido: false, mensaje: "La descripción debe ser texto" }
+  }
+
   if (descripcion.length > 300) {
     return { valido: false, mensaje: "La descripción no puede exceder los 300 caracteres" }
   }
@@ -238,6 +242,8 @@ const eliminarCategoria = async (req, res) => {
 }
 
 module.exports = {
+  validarNombreCategoria,
+  validarDescripcion,
   getCategorias,
   getCategoriaById,
   crearCategoria,

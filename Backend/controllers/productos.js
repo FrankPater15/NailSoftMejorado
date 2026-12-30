@@ -4,7 +4,7 @@ const CategoriaProducto = require("../modules/categoriaproducto")
 
 // Función para validar nombre de producto
 const validarNombreProducto = (nombreProducto) => {
-  if (!nombreProducto || nombreProducto.trim() === "") {
+  if (typeof nombreProducto !== "string" || nombreProducto.trim() === "") {
     return "El nombre del producto es requerido."
   }
 
@@ -345,6 +345,7 @@ const productosDelete = async (req, res = response) => {
 }
 
 module.exports = {
+  validarNombreProducto,
   productosGet,
   productosCatalogo,
   productosPost,

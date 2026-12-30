@@ -3,7 +3,7 @@ const BajaProducto = require("../modules/bajaproducto")
 
 // Función para validar nombre de insumo
 const validarNombreInsumo = (nombreInsumo) => {
-  if (!nombreInsumo || nombreInsumo.trim() === "") {
+  if (typeof nombreInsumo !== "string" || nombreInsumo.trim() === "") {
     return "El nombre del insumo es requerido."
   }
 
@@ -385,6 +385,7 @@ const darDeBajaInsumo = async (req, res) => {
 }
 
 module.exports = {
+  validarNombreInsumo,
   obtenerInsumos,
   crearInsumo,
   actualizarInsumo,
