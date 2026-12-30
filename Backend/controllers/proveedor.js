@@ -2,6 +2,9 @@ const Proveedor = require('../modules/proveedor');
 
 // Funciones de validación
 const validarNombreProveedor = (nombre) => {
+    if (nombre !== undefined && nombre !== null && typeof nombre !== 'string') {
+        return { valido: false, mensaje: "El nombre del proveedor debe ser texto" };
+    }
     if (!nombre || nombre.trim() === '') {
         return { valido: false, mensaje: "El nombre del proveedor no puede estar vacío" };
     }
@@ -11,7 +14,7 @@ const validarNombreProveedor = (nombre) => {
     }
     
     // Verificar si contiene caracteres no alfanuméricos
-    if (!/^[a-zA-Z0-9\s]+$/.test(nombre)) {
+    if (!/^[a-zA-Z0-9\sáéíóúüñÁÉÍÓÚÜÑ]+$/.test(nombre)) {
         return { valido: false, mensaje: "El nombre del proveedor solo puede contener letras, números y espacios" };
     }
     
@@ -19,6 +22,9 @@ const validarNombreProveedor = (nombre) => {
 };
 
 const validarContacto = (contacto) => {
+    if (contacto !== undefined && contacto !== null && typeof contacto !== 'string') {
+        return { valido: false, mensaje: "El contacto debe ser texto" };
+    }
     if (!contacto || contacto.trim() === '') {
         return { valido: false, mensaje: "El contacto no puede estar vacío" };
     }
@@ -28,7 +34,7 @@ const validarContacto = (contacto) => {
     }
     
     // Verificar si contiene caracteres no alfabéticos (solo letras)
-    if (!/^[a-zA-Z\s]+$/.test(contacto)) {
+    if (!/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ\s]+$/.test(contacto)) {
         return { valido: false, mensaje: "El contacto solo puede contener letras y espacios" };
     }
     
@@ -36,6 +42,9 @@ const validarContacto = (contacto) => {
 };
 
 const validarNumeroContacto = (numero) => {
+    if (numero !== undefined && numero !== null && typeof numero !== 'string') {
+        return { valido: false, mensaje: "El número de contacto debe ser texto" };
+    }
     if (!numero || numero.trim() === '') {
         return { valido: false, mensaje: "El número de contacto no puede estar vacío" };
     }
@@ -60,6 +69,10 @@ const validarNumeroContacto = (numero) => {
 const validarEstado = (estado) => {
     if (estado === undefined || estado === null) {
         return { valido: false, mensaje: "El estado no puede estar vacío" };
+    }
+
+    if (typeof estado !== 'boolean') {
+        return { valido: false, mensaje: "El estado debe ser verdadero o falso" };
     }
     
     return { valido: true };
@@ -298,6 +311,10 @@ const cambiarEstadoProveedor = async (req, res) => {
 };
 
 module.exports = {
+    validarNombreProveedor,
+    validarContacto,
+    validarNumeroContacto,
+    validarEstado,
     obtenerProveedores,
     crearProveedor,
     actualizarProveedor,
