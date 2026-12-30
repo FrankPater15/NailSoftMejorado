@@ -3,7 +3,7 @@ const Insumo = require('../modules/insumo');
 
 // Funciones de validación
 const validarInsumo = (insumoId) => {
-    if (!insumoId || insumoId.trim() === '') {
+    if (typeof insumoId !== 'string' || insumoId.trim() === '') {
         return { valido: false, mensaje: "Debe seleccionar un insumo" };
     }
     return { valido: true };
@@ -48,7 +48,7 @@ const validarFecha = (fecha) => {
 };
 
 const validarObservaciones = (observaciones) => {
-    if (!observaciones || observaciones.trim() === '') {
+    if (typeof observaciones !== 'string' || observaciones.trim() === '') {
         return { valido: false, mensaje: "Las observaciones no pueden estar vacías" };
     }
     
@@ -205,6 +205,8 @@ const obtenerBajasProductos = async (req, res) => {
 };
 
 module.exports = {
+    validarInsumo,
+    validarObservaciones,
     obtenerBajasProductos,
     crearBajaProducto,
     eliminarBajaProducto
