@@ -6,6 +6,8 @@ const { esRolCliente, obtenerClienteActual, mismoId } = require('../helpers/clie
 const { errorHorarioCliente } = require('../helpers/horario');
 const { enviarConfirmacion, enviarCancelacion } = require('../helpers/avisosCita');
 
+const esId = (valor) => typeof valor === 'string' && /^[0-9a-fA-F]{24}$/.test(valor);
+
 // Estados que un cliente puede asignar al agendar
 const ESTADOS_INICIALES_CLIENTE = ['Pendiente', 'Confirmada'];
 
@@ -48,17 +50,26 @@ const crearCita = async (req, res) => {
             }
         }
 
+        // Identificadores con tipo o formato incorrecto: 400 en lugar de un error 500 de Mongoose
+        if (!esId(nombreempleado)) {
+            return res.status(400).json({ message: 'El identificador del empleado no es válido' });
+        }
+        if (!clientePropio && !esId(nombrecliente)) { // el id del cliente autenticado ya viene de la base
+            return res.status(400).json({ message: 'El identificador del cliente no es válido' });
+        }
+        if (!Array.isArray(servicios) || servicios.length === 0) {
+            return res.status(400).json({ message: 'Debe proporcionar al menos un servicio' });
+        }
+        if (!servicios.every((s) => esId(s) || s && typeof s === 'object' && (s.servicio === undefined || esId(s.servicio)))) {
+            return res.status(400).json({ message: 'El identificador de un servicio no es válido' });
+        }
+
         // Verificar que el empleado y cliente existen
         const empleado = await Empleado.findById(nombreempleado);
         const cliente = await Cliente.findById(nombrecliente);
 
         if (!empleado || !cliente) {
             return res.status(400).json({ message: 'Empleado o cliente no encontrados' });
-        }
-
-        // Verificar que los servicios existen y son válidos
-        if (!servicios || servicios.length === 0) {
-            return res.status(400).json({ message: 'Debe proporcionar al menos un servicio' });
         }
 
         // Crear fecha y hora combinadas

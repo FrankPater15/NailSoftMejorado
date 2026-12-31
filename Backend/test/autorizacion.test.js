@@ -140,13 +140,13 @@ describe("citas de un cliente", () => {
   })
 
   test("al agendar, la cita queda a su nombre y en estado inicial", async () => {
-    Empleado.findById.mockResolvedValue({ _id: "e1" })
+    Empleado.findById.mockResolvedValue({ _id: "64b7f0c2a1b2c3d4e5f60718" })
     Cliente.findById.mockResolvedValue(CLIENTE_PROPIO)
     const res = await post("/api/citas", {
-      nombreempleado: "e1",
+      nombreempleado: "64b7f0c2a1b2c3d4e5f60718",
       nombrecliente: "c-otro",
       estadocita: "Completada",
-      servicios: ["s1"],
+      servicios: ["64b7f0c2a1b2c3d4e5f60719"],
       fechacita: proximoLunes(),
       horacita: "10:00",
       duracionTotal: 60,
@@ -158,11 +158,11 @@ describe("citas de un cliente", () => {
   })
 
   test("un cliente no puede agendar en una hora que ya pasó", async () => {
-    Empleado.findById.mockResolvedValue({ _id: "e1" })
+    Empleado.findById.mockResolvedValue({ _id: "64b7f0c2a1b2c3d4e5f60718" })
     Cliente.findById.mockResolvedValue(CLIENTE_PROPIO)
     const res = await post("/api/citas", {
-      nombreempleado: "e1",
-      servicios: ["s1"],
+      nombreempleado: "64b7f0c2a1b2c3d4e5f60718",
+      servicios: ["64b7f0c2a1b2c3d4e5f60719"],
       fechacita: new Date(Date.now() - 86400000).toISOString(),
       horacita: "10:00",
       duracionTotal: 60,
@@ -174,7 +174,7 @@ describe("citas de un cliente", () => {
 
   test("sin perfil de cliente no puede agendar", async () => {
     Cliente.findOne.mockResolvedValue(null)
-    const res = await post("/api/citas", { nombreempleado: "e1", servicios: ["s1"] })
+    const res = await post("/api/citas", { nombreempleado: "64b7f0c2a1b2c3d4e5f60718", servicios: ["64b7f0c2a1b2c3d4e5f60719"] })
     expect(res.status).toBe(403)
   })
 
