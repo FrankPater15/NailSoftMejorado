@@ -123,7 +123,7 @@ const eliminarVentaProducto = async (req, res) => {
             return res.status(404).json({ msg: 'Venta de producto no encontrada' });
         }
 
-        await venta.remove();
+        await venta.deleteOne();
         res.status(200).json({ msg: 'Venta de producto eliminada exitosamente' });
     } catch (error) {
         console.error(error);
