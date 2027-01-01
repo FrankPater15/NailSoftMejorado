@@ -72,7 +72,17 @@ const obtenerClientePorId = async (req, res) => {
 const actualizarCliente = async (req, res) => {
     try {
         const { id } = req.params;
-        const { nombrecliente, apellidocliente, correocliente, celularcliente, estadocliente } = req.body;
+        const { nombrecliente, apellidocliente, correocliente, celularcliente, estadocliente } = req.body || {};
+
+        // Los textos deben ser cadenas (un objeto llegaría como filtro a la consulta) y el estado, booleano
+        for (const [campo, valor] of Object.entries({ nombrecliente, apellidocliente, correocliente, celularcliente })) {
+            if (valor !== undefined && typeof valor !== 'string') {
+                return res.status(400).json({ message: `El campo ${campo} debe ser texto` });
+            }
+        }
+        if (estadocliente !== undefined && typeof estadocliente !== 'boolean') {
+            return res.status(400).json({ message: 'El campo estadocliente debe ser verdadero o falso' });
+        }
 
         // Verificar si el cliente existe
         const clienteExistente = await Cliente.findById(id);
