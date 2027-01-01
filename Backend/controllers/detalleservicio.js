@@ -22,12 +22,24 @@ const detserviciosGet = async (req, res = response) => {
 
 // Crear un nuevo servicio
 const detserviciosPost = async (req, res = response) => {
-    const { servicio, precioTotal } = req.body; // Extraer datos del cuerpo de la solicitud
+    const { servicio, precioTotal } = req.body || {}; // Extraer datos del cuerpo de la solicitud
 
     // Validar los datos recibidos
     if (!servicio || !precioTotal) {
         return res.status(400).json({
             msg: 'Servicio y precio total son obligatorios.'
+        });
+    }
+
+    if (typeof servicio !== 'string' || !mongoose.isValidObjectId(servicio)) {
+        return res.status(400).json({
+            msg: 'El identificador del servicio no es válido.'
+        });
+    }
+
+    if (typeof precioTotal !== 'number' || !Number.isFinite(precioTotal) || precioTotal <= 0) {
+        return res.status(400).json({
+            msg: 'El precio total debe ser un número mayor que cero.'
         });
     }
 
