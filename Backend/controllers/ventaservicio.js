@@ -1,4 +1,5 @@
 const { response } = require("express")
+const mongoose = require("mongoose")
 const Ventaservicio = require("../modules/ventaservicio")
 const Contador = require("../modules/contador")
 const Cita = require("../modules/cita")
@@ -17,6 +18,23 @@ const obtenerSiguienteCodigoVenta = async () => {
   // Formatear el número con ceros a la izquierda (ej: V0001)
   const codigoFormateado = `V${contador.secuencia.toString().padStart(4, "0")}`
   return codigoFormateado
+}
+
+// Valida los datos de una venta de servicio; devuelve el mensaje de error o null si son correctos
+const validarDatosVentaServicio = ({ cita, cliente, empleado, servicios, precioTotal, estado } = {}) => {
+  if (!cita || !cliente || !empleado || !servicios || !precioTotal || estado === undefined) {
+    return "Cita, cliente, empleado, servicios, precio total y estado son obligatorios."
+  }
+  const esId = (v) => typeof v === "string" && mongoose.isValidObjectId(v)
+  if (!esId(cita)) return "El identificador de la cita no es válido."
+  if (!esId(cliente)) return "El identificador del cliente no es válido."
+  if (!esId(empleado)) return "El identificador del empleado no es válido."
+  if (!Array.isArray(servicios) || servicios.length === 0) return "Debe indicar al menos un servicio."
+  if (servicios.some((s) => !s || !esId(s.servicio))) return "El identificador de un servicio no es válido."
+  if (typeof precioTotal !== "number" || !Number.isFinite(precioTotal) || precioTotal <= 0) {
+    return "El precio total debe ser un número mayor que cero."
+  }
+  return null
 }
 
 // Obtener todas las ventas de servicios
@@ -91,12 +109,8 @@ const ventaserviciosGet = async (req, res = response) => {
 const ventaserviciosPost = async (req, res = response) => {
   const { cita, cliente, empleado, servicios, precioTotal, estado } = req.body
 
-  // Verificación de campos obligatorios
-  if (!cita || !cliente || !empleado || !servicios || !precioTotal || estado === undefined) {
-    return res.status(400).json({
-      msg: "Cita, cliente, empleado, servicios, precio total y estado son obligatorios.",
-    })
-  }
+  const errorDatos = validarDatosVentaServicio(req.body)
+  if (errorDatos) return res.status(400).json({ msg: errorDatos })
 
   try {
     const [existeCita, existeCliente, existeEmpleado] = await Promise.all([
@@ -161,12 +175,8 @@ const ventaserviciosPut = async (req, res = response) => {
   const { id } = req.params
   const { cita, cliente, empleado, servicios, precioTotal, estado } = req.body
 
-  // Verificación de campos obligatorios
-  if (!cita || !cliente || !empleado || !servicios || !precioTotal || estado === undefined) {
-    return res.status(400).json({
-      msg: "Cita, cliente, empleado, servicios, precio total y estado son obligatorios.",
-    })
-  }
+  const errorDatos = validarDatosVentaServicio(req.body)
+  if (errorDatos) return res.status(400).json({ msg: errorDatos })
 
   try {
     const venta = await Ventaservicio.findById(id)
@@ -352,6 +362,7 @@ module.exports = {
   ventaserviciosPut,
   ventaserviciosDelete,
   agregarServiciosVenta,
-  finalizarVenta
+  finalizarVenta,
+  validarDatosVentaServicio
 }
 
